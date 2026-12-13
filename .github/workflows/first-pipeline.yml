@@ -1,37 +1,35 @@
 
-name: Runner Job Steps Demo
+name: Environment Variables Demo
 
 on:
   push:
     branches:
       - main
 
+env:
+  PROJECT_NAME: devops-engineering-lab
+
 jobs:
   build:
-    name: Build Job
     runs-on: ubuntu-latest
 
-    steps:
-      - name: Step 1 - Welcome
-        run: echo "Welcome to GitHub Actions"
-
-      - name: Step 2 - Runner Information
-        run: uname -a
-
-      - name: Step 3 - Current User
-        run: whoami
-
-      - name: Step 4 - Working Directory
-        run: pwd
-
-  test:
-    name: Test Job
-    runs-on: ubuntu-latest
-    needs: build
+    env:
+      ENVIRONMENT: development
 
     steps:
-      - name: Step 1 - Testing
-        run: echo "Testing started"
+      - name: Display Workflow Variable
+        run: echo "Project is $PROJECT_NAME"
 
-      - name: Step 2 - Test Result
-        run: echo "All tests passed"
+      - name: Display Job Variable
+        run: echo "Environment is $ENVIRONMENT"
+
+      - name: Step Level Variable
+        env:
+          APP_NAME: payment-api
+        run: echo "Application is $APP_NAME"
+
+      - name: Display All Values
+        run: |
+          echo "Project: $PROJECT_NAME"
+          echo "Environment: $ENVIRONMENT"
+          echo "Application: $APP_NAME"
