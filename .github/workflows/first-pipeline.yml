@@ -1,0 +1,24 @@
+
+name: First GitHub Actions Pipeline
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  first-job:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v6
+
+      - name: Display Welcome Message
+        run: echo "Hello! My first GitHub Actions pipeline is running."
+
+      - name: Display Current Directory
+        run: pwd
+
+      - name: List Repository Files
+        run: ls -la
